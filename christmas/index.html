@@ -60,6 +60,9 @@ button:hover{transform:scale(1.05)}button:focus-visible{outline:3px solid var(--
 .who{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 .who input{font:inherit;font-size:16px;text-align:center;letter-spacing:.08em;color:#e8fff3;background:rgba(0,12,6,.7);border:1px solid rgba(61,255,139,.55);padding:11px 14px;width:min(320px,100%);border-radius:4px;outline:0}
 .who input:focus{border-color:var(--gold);box-shadow:0 0 14px rgba(255,193,7,.45)}
+.pill,#pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;white-space:nowrap;padding:13px 22px;font-size:13px;letter-spacing:.16em;border-radius:999px;clip-path:none;color:#05050f;background:linear-gradient(90deg,var(--gold),#ffe27a);box-shadow:0 0 26px rgba(255,193,7,.75);animation:pillpulse 1.6s ease-in-out infinite}
+@keyframes pillpulse{50%{box-shadow:0 0 6px rgba(255,193,7,.3)}}
+#pill:hover{transform:translateX(-50%)}
 .hint{text-align:center;margin-top:18px;color:var(--gold)!important;font-size:11px;letter-spacing:.12em;color:rgba(232,246,255,.6)}
 .hi{margin:0 0 14px;font-family:var(--disp);font-weight:800;font-size:clamp(20px,5.4vw,40px);color:#fff;text-shadow:0 0 16px var(--cyan),0 0 36px rgba(56,240,255,.5);line-height:1.15;overflow-wrap:anywhere}
 .hi small{display:block;margin-top:8px;font-family:var(--mono);font-weight:400;font-size:clamp(12px,2.8vw,15px);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
@@ -104,6 +107,7 @@ button:hover{transform:scale(1.05)}button:focus-visible{outline:3px solid var(--
 <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="cf" aria-hidden="true"></canvas>
+<button id="pill" type="button">🔊 Tap for sound</button>
 <div id="gift" aria-hidden="true"><div class="flash"></div><div class="rays"></div><div class="ring r1"></div><div class="ring r2"></div>
  <div class="gbox"><div class="lid"><i class="bow"></i></div><div class="body"></div></div><div class="gtxt">DECRYPTING…</div></div>
 <div class="grid" aria-hidden="true"></div>
@@ -211,9 +215,9 @@ function type(){
 type();
 var msg=document.getElementById('msg');
 function startCf(){running=true;t0=performance.now();lastPh=-1;stopBtn.textContent='Stop confetti';sfx('out')}
-var hint=document.getElementById('hint');
-function wake(){if(soundReady)return;soundReady=true;unlock();hint.textContent='🔊 Sound on';setTimeout(function(){hint.style.visibility='hidden'},2500)}
-document.addEventListener('pointerdown',wake,{once:true});document.addEventListener('keydown',wake,{once:true});
+var hint=document.getElementById('hint'),pill=document.getElementById('pill');
+function wake(){if(soundReady)return;soundReady=true;unlock();hint.textContent='🔊 Sound on';pill.textContent='🔊 Sound on';setTimeout(function(){hint.style.visibility='hidden';pill.style.display='none'},1800)}
+['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,wake,{once:true,passive:true})});
 var gift=document.getElementById('gift'),nm=document.getElementById('nm'),hi=document.getElementById('hi'),who=document.getElementById('who');
 try{var q=new URLSearchParams(location.search).get('to');if(q)nm.value=q.slice(0,20)}catch(e){}
 function name(){return nm.value.replace(/[<>&]/g,'').trim().slice(0,20)}
