@@ -236,6 +236,7 @@ stopBtn.addEventListener('click',function(){if(running){running=false;stopBtn.te
 /* ---------- WhatsApp story image (1080x1920) ---------- */
 var storyBtn=document.getElementById('story');
 function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
+function fit(g,t,maxW,size,wt,fam){g.font=wt+' '+size+'px '+fam;while(g.measureText(t).width>maxW&&size>18){size-=2;g.font=wt+' '+size+'px '+fam}return size}
 function wrap(g,text,x,y,maxW,lh){var w=text.split(' '),line='',yy=y;for(var k=0;k<w.length;k++){var t=line+w[k]+' ';if(g.measureText(t).width>maxW&&line){g.fillText(line.trim(),x,yy);line=w[k]+' ';yy+=lh}else line=t}g.fillText(line.trim(),x,yy);return yy}
 storyBtn.addEventListener('click',function(){var old=storyBtn.textContent;storyBtn.textContent='Making it…';storyBtn.disabled=true;
  Promise.all([loadImg('img/scene-night.jpg'),loadImg('img/logo-main.jpg'),(document.fonts&&document.fonts.ready)||Promise.resolve()]).then(function(r){
@@ -244,14 +245,14 @@ storyBtn.addEventListener('click',function(){var old=storyBtn.textContent;storyB
   var sh=1000,sw=sc.width*(sh/sc.height);g.globalAlpha=.55;g.drawImage(sc,(1080-sw)/2,0,sw,sh);g.globalAlpha=1;
   var fade=g.createLinearGradient(0,500,0,1020);fade.addColorStop(0,'rgba(10,6,38,0)');fade.addColorStop(1,'#1a0b4a');g.fillStyle=fade;g.fillRect(0,500,1080,520);
   for(var i=0;i<110;i++){g.fillStyle='rgba(255,255,255,'+(.3+Math.random()*.6)+')';g.beginPath();g.arc(Math.random()*1080,Math.random()*1920,Math.random()*3+1,0,6.3);g.fill()}
-  var lw=900,lh=lw*lg.height/lg.width,lx=90,ly=170;g.save();g.shadowColor='rgba(255,193,7,.9)';g.shadowBlur=60;g.beginPath();g.roundRect(lx,ly,lw,lh,40);g.fillStyle='#fff';g.fill();g.restore();
+  var lw=900,lh=lw*lg.height/lg.width,lx=90,ly=130;g.save();g.shadowColor='rgba(255,193,7,.9)';g.shadowBlur=60;g.beginPath();g.roundRect(lx,ly,lw,lh,40);g.fillStyle='#fff';g.fill();g.restore();
   g.save();g.beginPath();g.roundRect(lx,ly,lw,lh,40);g.clip();g.drawImage(lg,lx,ly,lw,lh);g.restore();g.lineWidth=8;g.strokeStyle='#FFC107';g.beginPath();g.roundRect(lx,ly,lw,lh,40);g.stroke();
-  g.textAlign='center';var y=ly+lh+150;g.fillStyle='#FFC107';g.shadowColor='rgba(255,193,7,.8)';g.shadowBlur=40;g.font='800 150px '+D;g.fillText('MERRY',540,y);g.fillText('CHRISTMAS',540,y+150);g.shadowBlur=0;
-  g.fillStyle='#38f0ff';g.font='600 34px monospace';g.fillText('INCOMING TRANSMISSION  ·  25 DEC 2026',540,y+235);
-  g.fillStyle='#fff';g.font='800 74px '+D;var yy=wrap(g,n?'For '+n+',':'For you,',540,y+370,900,86);
+  g.textAlign='center';var y=ly+lh+150;g.fillStyle='#FFC107';g.shadowColor='rgba(255,193,7,.8)';g.shadowBlur=40;var fs=fit(g,'CHRISTMAS',900,150,'800',D);g.font='800 '+fs+'px '+D;g.fillText('MERRY',540,y);g.fillText('CHRISTMAS',540,y+fs);g.shadowBlur=0;
+  g.fillStyle='#38f0ff';fit(g,'INCOMING TRANSMISSION  ·  25 DEC 2026',900,34,'600','monospace');g.fillText('INCOMING TRANSMISSION  ·  25 DEC 2026',540,y+fs+85);
+  g.fillStyle='#fff';var fo=n?'For '+n+',':'For you,';fit(g,fo,900,74,'800',D);var yy=y+fs+220;g.fillText(fo,540,yy);
   g.font='500 44px '+D;g.fillStyle='#f2fbff';wrap(g,'wishing you a magical Christmas and a 2027 full of curiosity, courage and big ideas.',540,yy+90,860,62);
-  g.fillStyle='#FFC107';g.font='800 52px '+D;g.fillText('OLAIDE AROYEWUN',540,1660);g.fillStyle='#38f0ff';g.font='600 30px monospace';g.fillText('FOUNDER  ·  MATHS TYCOON UK',540,1710);
-  g.fillStyle='rgba(255,255,255,.75)';g.font='500 30px monospace';g.fillText('Tap to decrypt your gift: '+location.host+location.pathname.replace(/index\.html$/,'').replace(/\/$/,''),540,1810);
+  g.fillStyle='#FFC107';fit(g,'OLAIDE AROYEWUN',880,52,'800',D);g.fillText('OLAIDE AROYEWUN',540,1580);g.fillStyle='#38f0ff';fit(g,'FOUNDER  ·  MATHS TYCOON UK',880,30,'600','monospace');g.fillText('FOUNDER  ·  MATHS TYCOON UK',540,1630);
+  var ft='Tap to decrypt: '+location.host+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');g.fillStyle='rgba(255,255,255,.8)';fit(g,ft,900,30,'500','monospace');g.fillText(ft,540,1700);
   c.toBlob(function(b){var f=new File([b],'maths-tycoon-christmas-story.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Merry Christmas from Maths Tycoon'}).catch(function(){})}
    else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
