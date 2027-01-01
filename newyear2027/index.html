@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 · A note for Paulolaide</title>
+<meta name="claude:search" content="A New Year 2027 gift page from Olaide. Animated gold fireworks, a big glowing 2027, and a note box where friends can write a wish, a prayer or something they have always wanted to tell him, then send it by email.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy New Year 2027 🎆 A gift from Paulolaide">
+<meta property="og:description" content="Tap to leave me a note, a wish or a prayer for 2027.">
+<meta property="og:image" content="https://paulolaide25.github.io/newyear2027/preview.jpg">
+<meta property="og:url" content="https://paulolaide25.github.io/newyear2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Tap to leave me a note, a wish or a prayer for 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFC107;--gold2:#ffe27a;--bg:#05060f;--ink:#f4f1e6;--mute:#b9b6c9;--disp:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--body)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,193,7,.18),transparent 55%),radial-gradient(ellipse at 15% 100%,rgba(90,61,255,.28),transparent 55%),radial-gradient(ellipse at 90% 80%,rgba(255,92,200,.16),transparent 50%)}
+main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:34px 18px 60px;text-align:center}
+.tag{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);opacity:.9}
+.year{font-family:var(--disp);font-weight:800;font-size:clamp(60px,min(26vw,20vh),160px);line-height:.95;margin:10px 0 0;color:var(--gold);letter-spacing:.02em;text-shadow:0 0 18px rgba(255,193,7,.75),0 0 60px rgba(255,193,7,.4);animation:shine 4s ease-in-out infinite}
+@keyframes shine{50%{text-shadow:0 0 26px rgba(255,226,122,.95),0 0 90px rgba(255,193,7,.55)}}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(22px,min(8vw,6vh),44px);margin:6px 0 14px;letter-spacing:.01em}
+.lead{color:var(--mute);font-size:clamp(15px,4vw,17px);line-height:1.6;margin:0 auto 26px;max-width:30em}
+.lead b{color:var(--ink);font-weight:600}
+.box{text-align:left;padding:20px;border-radius:22px;border:1px solid rgba(255,193,7,.45);background:linear-gradient(160deg,rgba(24,22,48,.82),rgba(10,9,26,.88));box-shadow:0 0 0 1px rgba(255,255,255,.04),0 0 50px rgba(255,193,7,.16);backdrop-filter:blur(6px)}
+.box h2{font-family:var(--disp);font-size:20px;margin:0 0 4px;color:var(--gold)}
+.box p.sm{margin:0 0 14px;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:inherit;font-size:13.5px;font-weight:500;color:var(--gold2);background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.4);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer;transition:background .15s,transform .15s}
+.chip:hover{background:rgba(255,193,7,.2)}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+textarea,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(3,3,12,.7);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px 14px;outline:none}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,193,7,.25)}
+.count{font-size:12px;color:var(--mute);text-align:right;margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:700;font-size:16px;flex:1 1 200px;min-height:50px;border-radius:14px;border:0;cursor:pointer;color:#1a1405;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 26px rgba(255,193,7,.45);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{flex:0 1 auto;padding:0 20px;color:var(--gold);background:transparent;border:1px solid var(--gold);box-shadow:none}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{margin-top:12px;font-size:13px;color:var(--mute);line-height:1.5}
+.thanks{display:none;text-align:center;padding:10px 4px}
+.thanks h2{font-size:26px}
+.thanks p{color:var(--mute);line-height:1.6}
+.foot{margin-top:26px;font-size:13px;color:var(--mute)}
+.err{color:#ff9d9d;font-size:13px;margin-top:8px;min-height:1em}
+@media (orientation:landscape) and (max-height:560px){
+ main{max-width:980px;display:grid;grid-template-columns:1fr 1.1fr;gap:10px 26px;align-items:center;padding:16px 18px 24px;min-height:100vh}
+ .hd{grid-column:1;align-self:center}
+ #form,#thanks{grid-column:2;grid-row:1 / span 2}
+ .foot{grid-column:1;margin-top:0;align-self:start}
+ .lead{margin-bottom:10px;font-size:14px}
+ textarea{min-height:90px}
+ .box{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.year{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="glow"></div>
+<main>
+  <div class="hd"><div class="tag">A gift from Paulolaide</div>
+  <div class="year" aria-label="2027">2027</div>
+  <h1>Happy New Year!</h1>
+  <p class="lead">A new year is a fresh page. Before it fills up, I would love a small gift from you: <b>a few words for me.</b> A wish, a prayer, or something you have always wanted to tell me.</p></div>
+
+  <section class="box" id="form">
+    <h2>Leave me a note</h2>
+    <p class="sm">Tap an idea to start, or just write whatever is on your heart.</p>
+    <div class="chips" role="group" aria-label="Ideas">
+      <button class="chip" type="button" data-t="My wish for you in 2027: ">A wish for 2027</button>
+      <button class="chip" type="button" data-t="A prayer for you: ">A prayer for you</button>
+      <button class="chip" type="button" data-t="Something I have always wanted to tell you: ">Something I never said</button>
+      <button class="chip" type="button" data-t="What I think of you: ">What I think of you</button>
+    </div>
+    <label for="note">Your note</label>
+    <textarea id="note" maxlength="1500" placeholder="Write here…"></textarea>
+    <div class="count"><span id="n">0</span> / 1500</div>
+    <label for="name">Your name <span style="opacity:.7">(optional)</span></label>
+    <input id="name" type="text" maxlength="60" autocomplete="name" placeholder="Or leave blank to stay anonymous">
+    <div class="err" id="err" role="alert"></div>
+    <div class="row">
+      <button class="btn" id="send" type="button">Send my note to Paulolaide</button>
+      <button class="btn alt" id="copy" type="button">Copy note</button>
+    </div>
+    <p class="note">Sending opens your email app with your note ready to go, just press send there. Your name is only included if you type it.</p>
+  </section>
+
+  <div class="box thanks" id="thanks">
+    <h2>Thank you! 🎆</h2>
+    <p>If your email app opened, please press <b>send</b> to finish. Your words mean a lot. Wishing you a blessed and bright 2027.</p>
+    <div class="row"><button class="btn alt" id="again" type="button">Write another</button></div>
+  </div>
+
+  <div class="foot">With love and every good wish for 2027 ✨</div>
+</main>
+
+<script>
+(function(){
+  var TO="olaide.aroyewun@gmail.com";
+  var note=document.getElementById("note"),nm=document.getElementById("name"),err=document.getElementById("err"),n=document.getElementById("n");
+  var form=document.getElementById("form"),thanks=document.getElementById("thanks");
+  note.addEventListener("input",function(){n.textContent=note.value.length;err.textContent=""});
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  chips.forEach(function(c){c.setAttribute("aria-pressed","false");c.addEventListener("click",function(){
+    chips.forEach(function(x){x.setAttribute("aria-pressed","false")});c.setAttribute("aria-pressed","true");
+    var t=c.getAttribute("data-t"); if(!note.value.trim()||chips.some(function(x){return note.value===x.getAttribute("data-t")})){note.value=t}else{note.value=note.value.replace(/\s*$/,"")+"\n\n"+t}
+    n.textContent=note.value.length;note.focus();note.setSelectionRange(note.value.length,note.value.length);
+  })});
+  function compose(){
+    var who=nm.value.trim();
+    return note.value.trim()+"\n\n— "+(who||"Anonymous");
+  }
+  document.getElementById("send").addEventListener("click",function(){
+    if(note.value.trim().length<3){err.textContent="Please write a few words first.";note.focus();return}
+    var body=compose();
+    var url="mailto:"+TO+"?subject="+encodeURIComponent("A note for you – New Year 2027")+"&body="+encodeURIComponent(body);
+    if(url.length>1900){err.textContent="That is a lovely long note! Please press Copy note and paste it into an email to "+TO+".";return}
+    window.location.href=url;
+    form.style.display="none";thanks.style.display="block";burst(5);window.scrollTo({top:0,behavior:"smooth"});
+  });
+  document.getElementById("copy").addEventListener("click",function(){
+    if(note.value.trim().length<3){err.textContent="Please write a few words first.";return}
+    var t=compose();
+    function ok(){err.style.color="#9dffc0";err.textContent="Copied. Paste it into an email to "+TO;setTimeout(function(){err.style.color="";err.textContent=""},5000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){err.textContent="Could not copy. Please select the text and copy it."})}
+    else{note.select();try{document.execCommand("copy");ok()}catch(e){err.textContent="Could not copy. Please select the text and copy it."}}
+  });
+  document.getElementById("again").addEventListener("click",function(){
+    note.value="";nm.value="";n.textContent="0";thanks.style.display="none";form.style.display="block";chips.forEach(function(x){x.setAttribute("aria-pressed","false")});
+  });
+
+  // Fireworks
+  var cv=document.getElementById("fx"),cx=cv.getContext("2d"),W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+  size();addEventListener("resize",size);
+  var ps=[],cols=["#FFC107","#ffe27a","#ffffff","#ff5cc8","#38f0ff","#9d86ff"];
+  function burst(k,x,y){
+    for(var b=0;b<k;b++){
+      var bx=(x!=null?x:Math.random()*W),by=(y!=null?y:Math.random()*H*0.55+H*0.05),c=cols[(Math.random()*cols.length)|0],cnt=46;
+      for(var i=0;i<cnt;i++){var a=Math.PI*2*i/cnt,s=(1.2+Math.random()*2.6)*dpr;ps.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.008+Math.random()*.01,c:c})}
+    }
+  }
+  var stars=[];for(var i=0;i<70;i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,p:Math.random()*6});
+  var last=0,t=0;
+  function frame(ts){
+    t=ts/1000;cx.globalCompositeOperation="source-over";cx.fillStyle="rgba(5,6,15,.22)";cx.fillRect(0,0,W,H);
+    stars.forEach(function(s){cx.globalAlpha=.25+.35*Math.abs(Math.sin(t+s.p));cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x*W,s.y*H,s.r*dpr,0,7);cx.fill()});
+    cx.globalAlpha=1;cx.globalCompositeOperation="lighter";
+    if(!reduce&&ts-last>1400){last=ts;burst(1)}
+    for(var i=ps.length-1;i>=0;i--){var p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025*dpr;p.vx*=.985;p.l-=p.d;
+      if(p.l<=0){ps.splice(i,1);continue}
+      cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.8*dpr,0,7);cx.fill()}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if(!reduce)setTimeout(function(){burst(3)},300);
+  addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("textarea,input,button"))return;burst(1,e.clientX*dpr,e.clientY*dpr)});
+})();
+</script>
+</body>
+</html>
