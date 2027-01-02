@@ -89,12 +89,12 @@ textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(25
       <button class="btn" id="send" type="button">Send my note to Paulolaide</button>
       <button class="btn alt" id="copy" type="button">Copy note</button>
     </div>
-    <p class="note">Sending opens your email app with your note ready to go, just press send there. Your name is only included if you type it.</p>
+    <p class="note">Your note goes straight to me. Your name is only shared if you type it, so you can stay anonymous.</p>
   </section>
 
   <div class="box thanks" id="thanks">
     <h2>Thank you! 🎆</h2>
-    <p>If your email app opened, please press <b>send</b> to finish. Your words mean a lot. Wishing you a blessed and bright 2027.</p>
+    <p>Your note has been sent. Your words mean a lot. Wishing you a blessed and bright 2027.</p>
     <div class="row"><button class="btn alt" id="again" type="button">Write another</button></div>
   </div>
 
@@ -103,7 +103,6 @@ textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(25
 
 <script>
 (function(){
-  var TO="olaide.aroyewun@gmail.com";
   var note=document.getElementById("note"),nm=document.getElementById("name"),err=document.getElementById("err"),n=document.getElementById("n");
   var form=document.getElementById("form"),thanks=document.getElementById("thanks");
   note.addEventListener("input",function(){n.textContent=note.value.length;err.textContent=""});
@@ -117,18 +116,24 @@ textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(25
     var who=nm.value.trim();
     return note.value.trim()+"\n\n— "+(who||"Anonymous");
   }
-  document.getElementById("send").addEventListener("click",function(){
+  var SB="https://sqgxbaxekdnmernkbaqg.supabase.co/rest/v1/new_year_notes",KEY="sb_publishable_5AJ-vllOTwXV3G4haYzNpg_d7jPiJEK";
+  var sendBtn=document.getElementById("send"),busy=false;
+  sendBtn.addEventListener("click",function(){
+    if(busy)return;
     if(note.value.trim().length<3){err.textContent="Please write a few words first.";note.focus();return}
-    var body=compose();
-    var url="mailto:"+TO+"?subject="+encodeURIComponent("A note for you – New Year 2027")+"&body="+encodeURIComponent(body);
-    if(url.length>1900){err.textContent="That is a lovely long note! Please press Copy note and paste it into an email to "+TO+".";return}
-    window.location.href=url;
-    form.style.display="none";thanks.style.display="block";burst(5);window.scrollTo({top:0,behavior:"smooth"});
+    busy=true;sendBtn.textContent="Sending…";err.textContent="";
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},12000);
+    fetch(SB,{method:"POST",signal:ctl?ctl.signal:undefined,headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({note:note.value.trim().slice(0,1500),sender_name:nm.value.trim().slice(0,60)||null})})
+    .then(function(r){clearTimeout(tm);if(!r.ok)throw new Error(r.status);
+      form.style.display="none";thanks.style.display="block";burst(5);window.scrollTo({top:0,behavior:"smooth"})})
+    .catch(function(){err.textContent="Sorry, that did not send. Please check your connection and try again. Your note is still here.";})
+    .then(function(){busy=false;sendBtn.textContent="Send my note to Paulolaide"});
   });
   document.getElementById("copy").addEventListener("click",function(){
     if(note.value.trim().length<3){err.textContent="Please write a few words first.";return}
     var t=compose();
-    function ok(){err.style.color="#9dffc0";err.textContent="Copied. Paste it into an email to "+TO;setTimeout(function(){err.style.color="";err.textContent=""},5000)}
+    function ok(){err.style.color="#9dffc0";err.textContent="Copied.";setTimeout(function(){err.style.color="";err.textContent=""},5000)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){err.textContent="Could not copy. Please select the text and copy it."})}
     else{note.select();try{document.execCommand("copy");ok()}catch(e){err.textContent="Could not copy. Please select the text and copy it."}}
   });
